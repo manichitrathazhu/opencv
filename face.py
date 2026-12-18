@@ -1,13 +1,9 @@
-
 import cv2
 
-# Load Haar Cascade face detector
 face_cascade = cv2.CascadeClassifier(
     cv2.data.haarcascades +
     'haarcascade_frontalface_default.xml'
 )
-
-# Start webcam
 cap = cv2.VideoCapture(0)
 
 while True:
@@ -16,10 +12,8 @@ while True:
     if not ret:
         break
 
-    # Convert frame to grayscale
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-    # Detect faces
     faces = face_cascade.detectMultiScale(
         gray,
         scaleFactor=1.1,
@@ -27,10 +21,8 @@ while True:
         minSize=(30, 30)
     )
 
-    # Count detected faces
     face_count = len(faces)
 
-    # Draw rectangles around faces
     for (x, y, w, h) in faces:
         cv2.rectangle(
             frame,
@@ -39,8 +31,6 @@ while True:
             (0, 255, 0),
             2
         )
-
-    # Display face count
     cv2.putText(
         frame,
         f"Faces Detected: {face_count}",
@@ -50,8 +40,6 @@ while True:
         (0, 0, 255),
         2
     )
-
-    # Display webcam output
     cv2.imshow("Live Face Detection", frame)
 
     # Press q to quit
